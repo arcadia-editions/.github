@@ -1,5 +1,7 @@
 # Arcadia Editions
 
+[![Discord](https://img.shields.io/discord/1290695715286421559?label=Discord&logo=discord&logoColor=white)](https://discord.gg/TWyXEeV2Ae)
+
 > [!TIP]
 > **Agentic software engineering, a live example.** Arcadia Editions was built using **only the models as specs** for the agents: ~1k lines of ZDL + ZFL drive four implementations of the same domain.
 > Start with the deck **[When Code Is Cheap](https://arcadia-editions.github.io/arcadia-editions-slides/when-code-is-cheap/)**, then see [Models and implementations](#models-and-implementations).
