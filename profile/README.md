@@ -143,6 +143,9 @@ flowchart LR
 
 The moduliths implement the whole domain in one deployable, with the domain events, commands and policies of the Place Order flow. The microservices implement the same flow as independent services talking through Kafka, with topics, schemas and ACLs provisioned from their AsyncAPI contracts.
 
+> [!TIP]
+> **Don't take our word for it: analyze it with your agents.** [Analyze Arcadia Editions with your agents](https://github.com/arcadia-editions/arcadia-editions-architecture/blob/main/docs/analyze-with-agents.md) gives you a clone block and a ready-to-paste prompt for each aspect: the models as specs, the three moduliths, the microservices, how the agents built them, and the platform provisioning.
+
 ### Run the microservices
 
 Needs Git Bash, Java 25, Maven and Docker.
@@ -190,6 +193,7 @@ Hands-on guides you can run from your own machine against the public repositorie
 
 | Guide | What you get |
 |---|---|
+| [Analyze Arcadia Editions with your agents](https://github.com/arcadia-editions/arcadia-editions-architecture/blob/main/docs/analyze-with-agents.md) | Clone blocks and agent prompts to analyze the models as specs, the modulith and microservice implementations, how the agents built them, and the platform provisioning. Each prompt produces a report. |
 | [Run Kafka provisioning on your laptop](https://github.com/arcadia-editions/api-product-workflows/blob/main/docs/run-kafka-provisioning-locally.md) | Generate Terraform from `orders-checkout-api`'s AsyncAPI contracts, plan and apply topics, schemas and ACLs on Confluent Cloud, then change the contract and read the plan. |
 | [Spring Modulith service in Java](https://github.com/arcadia-editions/arcadia-editions-modulith-service-java#readme) | A Java and Spring Boot modular monolith generated from a ZDL domain model, with OpenAPI and AsyncAPI code generated at build time, and the remaining behavior completed with the zenwave-sdd agent skills and GitHub Spec Kit. |
 | [Spring Modulith service in Kotlin](https://github.com/arcadia-editions/arcadia-editions-modulith-service-kotlin#readme) | The same service in Kotlin and Spring Boot, from the same domain model and APIs. |
