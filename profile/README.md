@@ -24,6 +24,29 @@ The architecture of Arcadia Editions is documented as a series of blog posts at 
 
 ---
 
+## The domain
+
+Six bounded contexts, discovered through Event Storming and modeled in ZDL. Each one has its API defined; five are implemented as microservices.
+
+| Context | Responsibility | API | Service |
+|---|---|---|---|
+| Catalog & Inventory | Products and drops | [`catalog-products-api`](https://github.com/arcadia-editions/catalog-products-api) | Modulith only |
+| Catalog & Inventory | Stock, scarcity enforcement | [`catalog-inventory-api`](https://github.com/arcadia-editions/catalog-inventory-api) | [`catalog-inventory-service-java`](https://github.com/arcadia-editions/catalog-inventory-service-java) |
+| Orders | Cart, checkout, order lifecycle | [`orders-checkout-api`](https://github.com/arcadia-editions/orders-checkout-api) | [`orders-checkout-service-java`](https://github.com/arcadia-editions/orders-checkout-service-java) |
+| Payments | Authorization, capture, refunds | [`payments-processing-api`](https://github.com/arcadia-editions/payments-processing-api) | [`payments-processing-service-java`](https://github.com/arcadia-editions/payments-processing-service-java) |
+| Fulfillment | Picking, packing, shipping, delivery | [`fulfillment-shipping-api`](https://github.com/arcadia-editions/fulfillment-shipping-api) | [`fulfillment-shipping-service-java`](https://github.com/arcadia-editions/fulfillment-shipping-service-java) |
+| Notifications | Email, SMS, push — reacting to everything else | [`notifications-consumer-api`](https://github.com/arcadia-editions/notifications-consumer-api) | [`notifications-consumer-service-java`](https://github.com/arcadia-editions/notifications-consumer-service-java) |
+
+The whole domain is also implemented in the three [modulith](#implementations) services.
+
+## Why this domain
+
+It is an e-commerce: easy to understand, small enough to implement end to end, and complex enough to be worth building as an event-driven application.
+
+What makes it realistic is the Place Order flow. It mixes synchronous calls with event-driven choreography. Orders Checkout calls Catalog Inventory directly to reserve the stock, and only then does the distributed, event-driven process start. The payment is authorized once the stock is guaranteed, but it is not captured until the shipment is ready to leave the warehouse. When a step fails, the earlier steps are compensated.
+
+---
+
 ## What you will find here
 
 This organization contains the full backend architecture of Arcadia Editions, modeled domain-first using the ZenWave Platform toolchain.
@@ -66,28 +89,6 @@ The happy path:
 
 Stock is reserved before payment because, in a scarcity-driven drop, inventory is the binding constraint: hold the item first, charge second.
 
----
-
-## The domain
-
-Six bounded contexts, discovered through Event Storming and modeled in ZDL. Each one has its API defined; five are implemented as microservices.
-
-| Context | Responsibility | API | Service |
-|---|---|---|---|
-| Catalog & Inventory | Products and drops | [`catalog-products-api`](https://github.com/arcadia-editions/catalog-products-api) | Modulith only |
-| Catalog & Inventory | Stock, scarcity enforcement | [`catalog-inventory-api`](https://github.com/arcadia-editions/catalog-inventory-api) | [`catalog-inventory-service-java`](https://github.com/arcadia-editions/catalog-inventory-service-java) |
-| Orders | Cart, checkout, order lifecycle | [`orders-checkout-api`](https://github.com/arcadia-editions/orders-checkout-api) | [`orders-checkout-service-java`](https://github.com/arcadia-editions/orders-checkout-service-java) |
-| Payments | Authorization, capture, refunds | [`payments-processing-api`](https://github.com/arcadia-editions/payments-processing-api) | [`payments-processing-service-java`](https://github.com/arcadia-editions/payments-processing-service-java) |
-| Fulfillment | Picking, packing, shipping, delivery | [`fulfillment-shipping-api`](https://github.com/arcadia-editions/fulfillment-shipping-api) | [`fulfillment-shipping-service-java`](https://github.com/arcadia-editions/fulfillment-shipping-service-java) |
-| Notifications | Email, SMS, push — reacting to everything else | [`notifications-consumer-api`](https://github.com/arcadia-editions/notifications-consumer-api) | [`notifications-consumer-service-java`](https://github.com/arcadia-editions/notifications-consumer-service-java) |
-
-The whole domain is also implemented in the three [modulith](#implementations) services.
-
-## Why this domain
-
-It is an e-commerce: easy to understand, small enough to implement end to end, and complex enough to be worth building as an event-driven application.
-
-What makes it realistic is the Place Order flow. It mixes synchronous calls with event-driven choreography. Orders Checkout calls Catalog Inventory directly to reserve the stock, and only then does the distributed, event-driven process start. The payment is authorized once the stock is guaranteed, but it is not captured until the shipment is ready to leave the warehouse. When a step fails, the earlier steps are compensated.
 
 ---
 
