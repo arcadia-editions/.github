@@ -15,11 +15,6 @@
 > docker compose up -d
 > ```
 
-Arcadia Editions is a fictional specialty retailer for board game enthusiasts and tabletop collectors. They curate and sell limited edition board games, premium collector sets, and exclusive collaborations with independent game designers and illustrators.
-
-They operate physical stores in Barcelona, Amsterdam, Tokyo, and Austin. Each store is part shop, part community play space. Online they serve a global tribe of collectors who follow drops, join waitlists, and pre-order months in advance.
-
-Scarcity is intentional. Arcadia Editions does not restock. When a limited edition sells out, it is gone.
 
 **Arcadia Editions is not a real company.** It was created as a showcase for the [ZenWave Platform](https://zenwave360.io), a set of tools for designing, generating, and governing event-driven architectures using AsyncAPI, Kafka, and Spring Boot.
 
